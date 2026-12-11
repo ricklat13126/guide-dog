@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parametric Ship Sizing — Rick&#x27;s Design Rule, Worked — Guide Dog</title>
+<style>
+body { background:#070913; color:#ffffff; font-family:Arial, Helvetica, sans-serif; margin:0; padding:16px; font-size:20px; line-height:1.55; }
+.wrap { max-width:800px; margin:0 auto; }
+.brand { font-size:20px; font-weight:bold; letter-spacing:1px; border-bottom:2px solid #ffffff; padding-bottom:10px; margin-bottom:20px; }
+h1 { font-size:32px; line-height:1.25; }
+h2 { font-size:26px; margin-top:36px; }
+h3 { font-size:22px; }
+a { color:#ffffff; }
+.biglink { display:block; font-size:24px; font-weight:bold; padding:18px 16px; border:2px solid #ffffff; margin:14px 0; text-decoration:none; }
+.readlink { display:block; font-size:20px; padding:10px 6px; border-bottom:1px solid #445; text-decoration:underline; }
+.ep { border-bottom:1px solid #445; padding:14px 0; }
+.ep .t { font-size:22px; font-weight:bold; }
+audio { width:100%; margin:8px 0; }
+.dl { font-size:20px; }
+.dateline { font-style:italic; margin-bottom:20px; }
+.foot { border-top:2px solid #ffffff; margin-top:40px; padding-top:14px; font-size:20px; }
+.foot a { font-weight:bold; }
+textarea { width:100%; font-size:20px; font-family:Arial, Helvetica, sans-serif; padding:10px; }
+button { font-size:22px; font-weight:bold; padding:14px 22px; margin:10px 10px 10px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">GUIDE DOG — the light road into mocgoogle.com</div>
+<p><a href="../readings.html">&larr; Back to the Guide Dog readings index</a></p>
+<h1>Parametric Ship Sizing — Rick&#x27;s Design Rule, Worked</h1>
+<p>Prepared 2026-10-04 for the next ship session. His rule from tonight: &quot;use the number of the rapture to decide one side size then taper from the bottom to the top&quot; — engine count sets the base, plumber&#x27;s 1/4&quot;-per-foot pitch tapers nose-ward.</p>
+<h2>The chain (his words)</h2>
+<p>Thrust need → rapture count (N) → base diameter → taper → nose diameter.</p>
+<h2>The one formula</h2>
+<p>Engines on a perimeter ring, pitch p center-to-center:</p>
+<p>D_base = N × p / π</p>
+<p>p for Raptor 3: 1.3 m nozzle exit diameter + 0.15 m gimbal/plumbing clearance = 1.45 m. (Raptor 3: 250 tf / 2.45 MN sea-level thrust, 1.3 m sea-level exit diameter — Wikipedia, checked 2026-10-04. Earlier figures quoted in-session from memory, e.g. 2.3 MN, were Raptor 2.)</p>
+<h2>The taper (his rule, stated plainly)</h2>
+<p>1/4&quot; per foot = the wall slopes inward 0.25&quot; for every foot of height → the diameter shrinks 0.5&quot; per foot. Cone half-angle: 1.19° — a very gentle cone. This is why the renders read &quot;deceiving&quot;: the taper is real but barely visible.</p>
+<p>D_nose = D_base − (H_ft × 0.5&quot;), H in feet.</p>
+<h2>Worked: his 34 (the pi answer)</h2>
+<p>D_base = 34 × 1.45 / π = 15.7 m</p>
+<p>Ship height 50 m (164 ft) → diameter shrink = 164 × 0.5&quot; = 82&quot; = 2.08 m → D_nose = 13.6 m</p>
+<p>Thrust = 34 × 2.45 MN = 83.3 MN → T/W ≈ 1.7 on a ~5,000 t full stack. This is booster-scale: a ship-only stage does not need 34 engines — Super Heavy flies 33 for exactly this reason.</p>
+<p>Pairing: 17 opposed pairs at 180°, adjacent spacing 360/34 = 10.6°. The 33-ship leaves one unpaired engine whose unopposed component walks the ring — the rotating torque / &quot;twist apart&quot; mode from tonight.</p>
+<h2>The render check (his &quot;only about 18 raptures&quot;)</h2>
+<p>9 m base, single perimeter ring: N = π × 9 / 1.45 = 19.5 → 19 engines fit. The render was accidentally about right for a 9 m base.</p>
+<p>Fitting his 34 onto a 9 m base needs rings, like Super Heavy (20 outer + 10 middle + 3 center = 33) — but his center is forbidden: the bore. Outer + middle rings only, sized around the bore diameter. That&#x27;s the geometry question for the next render pass.</p>
+<h2>Honest bounds</h2>
+<p>Thrust and size numbers are published targets (Wikipedia/Raptor page), spacing margin 0.15 m is assumed, not measured.</p>
+<p>The rule is geometric — thrust need has to come first, or the chain sizes a T/W-6 ship-only stage.</p>
+<p>The gentle pitch keeps the nose fat (13.6 m on the 34-ship). For a capture ship that&#x27;s a feature, not a bug: blunt is the point — vortex lift, his paper airplane.</p>
+<h2>Render pointers for the next session</h2>
+<p>34-engine ring at 15.7 m base, tapering 1.19°/side to a 13.6 m nose at 50 m tall.</p>
+<p>Or keep the 9 m base: two rings (outer ~19, middle around the bore) instead of one.</p>
+<p>His call from tonight stands: engine count → base → taper, always in that order.</p>
+<p><a href="../readings.html">&larr; Back to the Guide Dog readings index</a></p>
+<div class="foot"><a href="../index.html">Guide Dog home</a> &nbsp;|&nbsp; <a href="https://mocgoogle.com">The full store: mocgoogle.com</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes box — Guide Dog</title>
+<style>
+body { background:#070913; color:#ffffff; font-family:Arial, Helvetica, sans-serif; margin:0; padding:16px; font-size:20px; line-height:1.55; }
+.wrap { max-width:800px; margin:0 auto; }
+.brand { font-size:20px; font-weight:bold; letter-spacing:1px; border-bottom:2px solid #ffffff; padding-bottom:10px; margin-bottom:20px; }
+h1 { font-size:32px; line-height:1.25; }
+h2 { font-size:26px; margin-top:36px; }
+h3 { font-size:22px; }
+a { color:#ffffff; }
+.biglink { display:block; font-size:24px; font-weight:bold; padding:18px 16px; border:2px solid #ffffff; margin:14px 0; text-decoration:none; }
+.readlink { display:block; font-size:20px; padding:10px 6px; border-bottom:1px solid #445; text-decoration:underline; }
+.ep { border-bottom:1px solid #445; padding:14px 0; }
+.ep .t { font-size:22px; font-weight:bold; }
+audio { width:100%; margin:8px 0; }
+.dl { font-size:20px; }
+.dateline { font-style:italic; margin-bottom:20px; }
+.foot { border-top:2px solid #ffffff; margin-top:40px; padding-top:14px; font-size:20px; }
+.foot a { font-weight:bold; }
+textarea { width:100%; font-size:20px; font-family:Arial, Helvetica, sans-serif; padding:10px; }
+button { font-size:22px; font-weight:bold; padding:14px 22px; margin:10px 10px 10px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">GUIDE DOG — the light road into mocgoogle.com</div>
+<h1>Notes box</h1>
+<p>One shared box of text. Type on the laptop, read it on the phone, or the other way round. Press Save to put it on the shelf, Reload to fetch what is there.</p>
+<p>A park bench, not a safe: anyone with this page's address can read the box, so keep private things out of it.</p>
+<noscript><p>The notes box needs JavaScript turned on to reach the shelf.</p></noscript>
+<textarea id="box" rows="12" cols="60"></textarea>
+<div>
+<button id="save" type="button">Save</button>
+<button id="load" type="button">Reload</button>
+</div>
+<p id="status">Loading the box...</p>
+<script>
+var NOTES_URL = 'https://moc-arcade-default-rtdb.firebaseio.com/guide-dog-notes-8f3k2.json';
+var box = document.getElementById('box');
+var statusLine = document.getElementById('status');
+function setStatus(t) { statusLine.innerHTML = ''; statusLine.appendChild(document.createTextNode(t)); }
+function fail() { setStatus('Could not reach the notes shelf \u2014 check the connection and try Reload'); }
+function loadNotes() {
+  setStatus('Loading the box...');
+  var x = new XMLHttpRequest();
+  x.open('GET', NOTES_URL, true);
+  x.onreadystatechange = function() {
+    if (x.readyState !== 4) { return; }
+    if (x.status >= 200 && x.status < 300) {
+      var data = null;
+      try { data = JSON.parse(x.responseText); } catch (e) { data = null; }
+      if (data && data.text) {
+        box.value = data.text;
+        setStatus(data.updated ? ('Loaded. Last saved: ' + data.updated) : 'Loaded.');
+      } else {
+        box.value = '';
+        setStatus('Loaded. The box is empty.');
+      }
+    } else { fail(); }
+  };
+  x.onerror = fail;
+  x.send();
+}
+function saveNotes() {
+  setStatus('Saving...');
+  var payload = JSON.stringify({ text: box.value, updated: new Date().toString() });
+  var x = new XMLHttpRequest();
+  x.open('PUT', NOTES_URL, true);
+  x.setRequestHeader('Content-Type', 'application/json');
+  x.onreadystatechange = function() {
+    if (x.readyState !== 4) { return; }
+    if (x.status >= 200 && x.status < 300) {
+      setStatus('Saved. Last saved: ' + new Date().toString());
+    } else { fail(); }
+  };
+  x.onerror = fail;
+  x.send(payload);
+}
+document.getElementById('save').onclick = saveNotes;
+document.getElementById('load').onclick = loadNotes;
+loadNotes();
+</script>
+<div class="foot"><a href="index.html">Guide Dog home</a> &nbsp;|&nbsp; <a href="https://mocgoogle.com">The full store: mocgoogle.com</a></div>
+</div>
+</body>
+</html>
